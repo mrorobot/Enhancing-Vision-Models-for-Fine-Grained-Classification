@@ -8,9 +8,9 @@ MCA research project exploring deep learning for image classification. The exper
 
 | File | Purpose |
 |---|---|
-| [Main research notebook](Enhancing%20Vision%20Models%20for%20Fine-Grained%20Classification%20%28part%201%29set%20%283%29.ipynb) | Original classification experiments. GitHub's notebook viewer currently reports invalid widget metadata. |
+| [Main research notebook](Enhancing%20Vision%20Models%20for%20Fine-Grained%20Classification%20%28part%201%29set%20%283%29.ipynb) | Dog breed classification. The widget metadata has been repaired. All 147 original cells and 88 saved outputs are unchanged. |
 | [part_2_project.ipynb](part_2_project.ipynb) | Includes Fashion MNIST model training experiments. |
-| [part3.ipynb](part3.ipynb) | Additional original experiments. |
+| [part3.ipynb](part3.ipynb) | Food classification with three classes (pizza, steak and sushi). |
 | [to run (1).ipynb](to%20run%20%281%29.ipynb) | Experimental image inference and visualisation code. Requires matching checkpoints and label mapping. |
 
 ## Models explored
@@ -31,10 +31,12 @@ cd Enhancing-Vision-Models-for-Fine-Grained-Classification
 
 Open the notebooks in a local Jupyter environment. The original code uses Python, PyTorch, torchvision, Pillow, Matplotlib and other notebook-specific utilities. The original experiments were run on limited GPU hardware. Exact dependency versions, data preparation, checkpoints and paths need to be established before the full experiments can be reproduced; the current repository does not include model checkpoints or a tested installation manifest.
 
+The main notebook passed local HTML export with nbconvert 7.16.6 and 7.18.0. Five progress bars have no matching saved widget models, so the static preview uses their original text. The export preserved historical errors and did not rerun training.
+
 ## Reproducibility roadmap
 
-1. Repair the main notebook's widget metadata without changing original experimental outputs.
-2. Verify dataset provenance, class counts, train/test splits and notebook-to-dataset mapping.
+1. Reconcile the main notebook's Stanford Dogs citation with the local `dog-breed-identification` paths and label file.
+2. Verify class counts and identify which runs used the 5,000-example subset and which used the full labeled set.
 3. Extract reusable model training/inference code, replace hardcoded paths, and define a tested environment.
 4. Report original metrics as historical observations only; run a common-split comparison with reproducible seeds and fair model settings.
 5. Add per-class metrics, confusion analysis, and a lightweight smoke test.
